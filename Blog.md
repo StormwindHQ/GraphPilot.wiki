@@ -20,3 +20,7 @@ As part of the initial MVP goal, I've successfully deployed an OpenWhisk action 
 Result:
 
 ![Stormwind webhook triggered action experiment](https://i.imgur.com/7tT8k3K.png)
+
+Instruction:
+
+1. Packaging the action as a zip file
