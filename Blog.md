@@ -1,3 +1,8 @@
+## Blog introduction
+
+The Blog is a space where developers can record their development journey or information that does not strictly fit into the existing documentation spaces including the Trello board or the specification document on Google Doc. You can write your development journey that can be useful to be shared across the contributors. Such blog articles can discuss new findings, proposals and etc.
+
+
 ## Creating a webhook triggered action as a demo
 
 25 / September / 2018
