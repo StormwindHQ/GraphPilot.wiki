@@ -23,4 +23,54 @@ Result:
 
 Instruction:
 
-1. Packaging the action as a zip file
+In this experiment, we will be creating a sequence against a use case
+
+`When a Github wiki article is updated on a repo, create a new Github issue`
+
+1. Packaging the "create a new Github issue" action as a zip file
+
+```bash
+$ cd tasks/github/actions/create_issue
+$ zip -r create_issue.zip *
+```
+
+2. Starting the OpenWhisk stack
+
+```bash
+$ pwd # make sure you are in the root directory of the project
+$ make compose-run
+```
+
+3. Creating the create_issue action
+
+```bash
+$ ./compose/openwhisk-master/bin/wsk -i action create github_create_issue ./tasks/github/actions/create_issue/create_issue.zip --param REPO <REPO NAME> --param USER <USER NAME> --param ACCESS_TOKEN <ACCESS TOKEN> --kind nodejs:6 --web true
+```
+REPO: Name of the Github repository, for example "Stormwind"
+USER: Name of the user, for example "JasonShin"
+ACCESS_TOKEN: Github personal access token: https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/
+
+4.Creating a Github webhook using a node script
+
+```bash
+$ env $(cat tasks/github/triggers/on_wiki_update/.env | xargs) node tasks/github/actions/on_wiki_update/on_wiki_update.js
+```
+
+.env example
+
+```bash
+REPO=ensemble-io-backend
+USER=JasonShin
+ACCESS_TOKEN=<ACCESS TOKEN>
+WEBHOOK_URL=<NGROK URL>
+```
+
+You can retrieve the NGROK url by running
+
+```bash
+$ curl "$(docker port ngrok 4040)/api/tunnels"
+```
+
+5. testing
+
+try updating the Github wiki pages and see it creating new Github issues everytime you do it!
