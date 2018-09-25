@@ -17,11 +17,11 @@ As part of the initial MVP goal, I've successfully deployed an OpenWhisk action 
 "When a user creates an issue, create another issue"; nothing surprising, this is just for a demo
 - Using the existing Ngrok architecture to test the webhook triggered action on my local environment. No hosted server or DNS was required.
 
-Result:
+**Result:**
 
 ![Stormwind webhook triggered action experiment](https://i.imgur.com/7tT8k3K.png)
 
-Instruction:
+**Instruction:**
 
 In this experiment, we will be creating a sequence against a use case
 
