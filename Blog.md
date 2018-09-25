@@ -5,7 +5,7 @@ The Blog is a space where developers can record their development journey or inf
 
 ## Creating a webhook triggered action as a demo
 
-25 / September / 2018
+Date: 25 / September / 2018
 
 Author: Jason Shin
 
