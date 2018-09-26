@@ -4,9 +4,16 @@ The Blog is a space where developers can record their development journey or inf
 
 ## MVP list of User Stories and Use cases
 
+Aim to implement below user stories for the MVP release
+
 - [Github/Trigger] on Wiki update -> [Github/Action] create new issue
 - [Github/Trigger] on Wiki update -> [Discord/Action] send a new message
 - [Github/Trigger] on Trello update -> [Discord/Action] direct message to @me
+
+Require App implementations
+
+- Discord
+- Github
 
 ## Creating a webhook triggered action as a demo
 
