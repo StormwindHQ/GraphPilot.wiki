@@ -2,6 +2,11 @@
 
 The Blog is a space where developers can record their development journey or information that does not strictly fit into the existing documentation spaces including the Trello board or the specification document on Google Doc. You can write your development journey that can be useful to be shared across the contributors. Such blog articles can discuss new findings, proposals and etc.
 
+## MVP list of User Stories and Use cases
+
+- [Github/Trigger] on Wiki update -> [Github/Action] create new issue
+- [Github/Trigger] on Wiki update -> [Discord/Action] send a new message
+- [Github/Trigger] on Trello update -> [Discord/Action] direct message to @me
 
 ## Creating a webhook triggered action as a demo
 
