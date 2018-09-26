@@ -4,6 +4,10 @@ The Blog is a space where developers can record their development journey or inf
 
 ## MVP list of User Stories and Use cases
 
+Date: 26 / 10 / 2018
+
+Author: Jason Shin
+
 Aim to implement below user stories for the MVP release
 
 - [Github/Trigger] on Wiki update -> [Github/Action] create new issue
