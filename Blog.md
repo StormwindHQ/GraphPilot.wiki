@@ -2,6 +2,73 @@
 
 The Blog is a space where developers can record their development journey or information that does not strictly fit into the existing documentation spaces including the Trello board or the specification document on Google Doc. You can write your development journey that can be useful to be shared across the contributors. Such blog articles can discuss new findings, proposals and etc.
 
+## Unit Tests in Scala and Play Framework; initial investigation/implementation
+
+Date: 30 / 10 / 2018
+
+Author: Jason Shin
+
+The philosophy behind Unit Testing n Scala and Play Framework is different than the traditional OOP based web frameworks. In the traditional testing routine, we would hijack creation of an object or invocation of a module's function and mock the behaviour. In Scala, it seems like they prefer to keep everything higher-order function oriented. For example to in Scala and Play, it is more natural to do:
+
+```
+
+@Singleton
+class FileEncoder {
+
+  def readFileAsString(path: String): String = {
+    // Reading the file as a FileInputStream
+    val fileInputStream = new FileInputStream(new File(path))
+    // TODO: Is there a way to read as Bytes directly?
+    val str = CharStreams.toString(new InputStreamReader(fileInputStream, Charsets.UTF_8))
+    return str
+  }
+  def getActionAsBase64(
+    appName: String,
+    taskType: String,
+    taskName: String,
+    // Use the default method if possible
+    readFileAsString: (String) => String = this.readFileAsString
+  ): String = {
+    val pwd = System.getProperty("user.dir")
+    val filePath = Paths.get(pwd, "..", "tasks", appName, taskType, taskName, taskName + ".zip").toString
+    val simplified = Files.simplifyPath(filePath)
+    val content: String = readFileAsString(simplified)
+    // Encoding the file using Base64encoder
+    val encoded = new BASE64Encoder()// Reading the file as a FileInputStream
+    val fileInputStream = new FileInputStream(new File(path))
+    val str = CharStreams.toString(new InputStreamReader(fileInputStream, Charsets.UTF_8))
+    return str.encode(content.getBytes(Charsets.UTF_8))
+    return encoded.toString
+  }
+}
+```
+
+than
+
+```
+@Singleton
+class FileEncoder {
+
+  def getActionAsBase64(
+    appName: String,
+    taskType: String,
+    taskName: String,
+  ): String = {
+    val pwd = System.getProperty("user.dir")
+    val filePath = Paths.get(pwd, "..", "tasks", appName, taskType, taskName, taskName + ".zip").toString
+    val simplified = Files.simplifyPath(filePath)
+    val fileInputStream = new FileInputStream(new File(path))
+    val contnet = CharStreams.toString(new InputStreamReader(fileInputStream, Charsets.UTF_8))
+
+    // Encoding the file using Base64encoder
+    val encoded = new BASE64Encoder()// Reading the file as a FileInputStream
+    val fileInputStream = new FileInputStream(new File(path))
+    val str = CharStreams.toString(new InputStreamReader(fileInputStream, Charsets.UTF_8))
+    return str.encode(content.getBytes(Charsets.UTF_8))
+  }
+}
+```
+
 ## MVP list of User Stories and Use cases
 
 Date: 26 / 10 / 2018
