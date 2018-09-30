@@ -16,9 +16,7 @@ The philosophy behind Unit Testing n Scala and Play Framework is different than 
 class FileEncoder {
 
   def readFileAsString(path: String): String = {
-    // Reading the file as a FileInputStream
     val fileInputStream = new FileInputStream(new File(path))
-    // TODO: Is there a way to read as Bytes directly?
     val str = CharStreams.toString(new InputStreamReader(fileInputStream, Charsets.UTF_8))
     return str
   }
@@ -26,15 +24,13 @@ class FileEncoder {
     appName: String,
     taskType: String,
     taskName: String,
-    // Use the default method if possible
     readFileAsString: (String) => String = this.readFileAsString
   ): String = {
     val pwd = System.getProperty("user.dir")
     val filePath = Paths.get(pwd, "..", "tasks", appName, taskType, taskName, taskName + ".zip").toString
     val simplified = Files.simplifyPath(filePath)
     val content: String = readFileAsString(simplified)
-    // Encoding the file using Base64encoder
-    val encoded = new BASE64Encoder()// Reading the file as a FileInputStream
+    val encoded = new BASE64Encoder()
     val fileInputStream = new FileInputStream(new File(path))
     val str = CharStreams.toString(new InputStreamReader(fileInputStream, Charsets.UTF_8))
     return str.encode(content.getBytes(Charsets.UTF_8))
