@@ -16,6 +16,8 @@ The term "Vertices" is a plural for vertex, which represents objects in a graph.
 
 ##### Edge
 
+<img src="https://www.ebi.ac.uk/training/online/sites/ebi.ac.uk.training.online/files/resize/Fig_edge_types-700x251.png" />
+
 A connection between vertices. There are different types of edges including:
 
 - Multiple Edges: Many edges connecting same vertices
