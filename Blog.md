@@ -2,6 +2,34 @@
 
 The Blog is a space where developers can record their development journey or information that does not strictly fit into the existing documentation spaces including the Trello board or the specification document on Google Doc. You can write your development journey that can be useful to be shared across the contributors. Such blog articles can discuss new findings, proposals and etc.
 
+## Graph Theory
+
+Graph Theory is the basis of core logic in WhiskGraph project, which will determine the connections between each task aka vertices through edges. This section of the blog will explain the essential concepts behind the theory itself and my initial opinion on how implementing it to the system.
+
+##### Graph
+
+In mathematics, a graph is used to model relationships between objects, and it is commonly referred to as a mathematical structure. It consists of vertices or nodes to represents objects, and they are connected using edges that are drawn as line or arc.
+
+##### Vertices / Vertex
+
+The term "Vertices" is a plural for vertex, which represents objects in a graph. It is depicted as a point or a dot in most graphs. 
+
+##### Edge
+
+A connection between vertices. There are different types of edges including:
+
+- Multiple Edges: Many edges connecting same vertices
+- Directed Edges: Edges with direction, indicating a path between node A and B
+
+##### Path
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Path-graph-theory.svg/2000px-Path-graph-theory.svg.png" />
+Example of graph path
+
+A sequence of distinct edges
+
+
+
 ## Unit Tests in Scala and Play Framework; initial investigation/implementation
 
 Date: 30 / 10 / 2018
