@@ -38,7 +38,11 @@ _Example of graph path with length of 6_
 
 A sequence of distinct edges
 
+##### Loop
 
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/6n-graph2.svg/220px-6n-graph2.svg.png" />
+
+- Loop adds +2 to the total degrees
 
 ## Unit Tests in Scala and Play Framework; initial investigation/implementation
 
