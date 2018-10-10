@@ -23,6 +23,12 @@ A connection between vertices. There are different types of edges including:
 - Multiple Edges: Many edges connecting same vertices
 - Directed Edges: Edges with direction, indicating a path between node A and B
 
+##### Degree
+
+- Number of edges to a vertex
+- Possible to have 0 degree
+- Do not use "number of degree" since a degree is already a number
+
 ##### Path
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Path-graph-theory.svg/2000px-Path-graph-theory.svg.png" />
