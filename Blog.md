@@ -27,7 +27,7 @@ A connection between vertices. There are different types of edges including:
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Path-graph-theory.svg/2000px-Path-graph-theory.svg.png" />
 
-_Example of graph path_
+_Example of graph path with length of 6_
 
 
 A sequence of distinct edges
